@@ -1,0 +1,6 @@
+# Commands
+
+```shell 
+docker compose run --rm php ...
+docker compose run --rm php php bin/console ...
+```
