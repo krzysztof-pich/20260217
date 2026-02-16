@@ -8,4 +8,7 @@ use Symfony\Component\Console\Application;
 
 $app = new Application('Discount Calculator', '1.0.0');
 
+$container = new App\Container();
+$app->add($container->getDiscountCalculatorCommand());
+
 $app->run();
