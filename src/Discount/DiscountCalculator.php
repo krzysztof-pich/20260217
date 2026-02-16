@@ -12,9 +12,6 @@ use App\Product\ProductInterface;
 
 readonly class DiscountCalculator implements DiscountCalculatorInterface
 {
-    //todo : move minimum price to order and make sure that it's validated
-    private const int MINIMUM_PRICE = 0;
-
     /** @param DiscountInterface[] $discounts */
     public function __construct(
         private PriceFactory $priceFactory,
@@ -26,7 +23,7 @@ readonly class DiscountCalculator implements DiscountCalculatorInterface
      */
     public function calculate(array $products): PriceInterface
     {
-        // should be interface and proper factory - added for MVP
+        // should be interfaced and proper factory - added for MVP
         $order = Order::createOrder($products);
         foreach ($this->discounts as $discount) {
             $order = $discount->apply($order);

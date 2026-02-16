@@ -8,7 +8,9 @@ use App\Product\ProductInterface;
 
 class Order
 {
-    // Shortcut - this should be object ->getProduct, ->getDiscount instead of array
+    private const int MINIMUM_PRICE = 0;
+
+    // Shortcut - this should be an object (getProduct, getDiscount) instead of an array
     private array $productsWithDiscount;
     private int $orderTotal;
     private int $oderDiscount = 0;
@@ -36,6 +38,11 @@ class Order
         foreach ($this->productsWithDiscount as $key => $productWithDiscount) {
             if ($productWithDiscount['product']->getCode() === $product->getCode()) {
                 $this->productsWithDiscount[$key]['discount'] += $discountAmount;
+
+                $productTotal = $product->getPrice()->getAmount() * $product->getQuantity();
+                if ($productTotal - $this->productsWithDiscount[$key]['discount'] < self::MINIMUM_PRICE) {
+                    $this->productsWithDiscount[$key]['discount'] = self::MINIMUM_PRICE;
+                }
             }
         }
     }
@@ -56,7 +63,7 @@ class Order
         foreach ($this->productsWithDiscount as $product) {
             $productTotalDiscount += $product['discount'];
         }
-        return $this->oderDiscount + $productTotalDiscount;
+        return max(($this->oderDiscount + $productTotalDiscount), self::MINIMUM_PRICE);
     }
 
     /**
