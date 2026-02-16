@@ -54,6 +54,18 @@ class FixedDiscountTest extends TestCase
         $this->assertEquals(340, $result->getOrderTotal());
     }
 
+    public function testDifferentCurrencies(): void
+    {
+        $discount = new FixedDiscount(20, 'EUR');
+        $order = Order::createOrder([
+            $this->createMockProduct(100, 'PLN'),
+            $this->createMockProduct(100, 'PLN'),
+        ]);
+
+        $result = $discount->apply($order);
+
+        $this->assertEquals(200, $result->getOrderTotal());
+    }
 
     private function createMockProduct(int $amount, string $currency, string $code = 'default', int $quantity = 1): ProductInterface&MockObject
     {

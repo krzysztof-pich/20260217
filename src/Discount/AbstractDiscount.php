@@ -16,7 +16,9 @@ abstract class AbstractDiscount implements DiscountInterface
 
     public function apply(Order $order): Order
     {
-        // todo : filter discount for currency match
+        if ($order->getCurrency() !== $this->currency) {
+            return $order;
+        }
         if ($this->applicableProductCodes !== null) {
             foreach ($order->getProducts() as $entry) {
                 $product = $entry['product'];

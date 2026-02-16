@@ -64,6 +64,20 @@ class VolumeDiscountTest extends TestCase
         $this->assertEquals(660, $result->getOrderTotal());
     }
 
+    public function testNoProductsSelected(): void
+    {
+        $discount = new VolumeDiscount(20, 3, 'PLN');
+        $order = Order::createOrder([
+            $this->createMockProduct(100, 'PLN', 'product_1', 3),
+            $this->createMockProduct(100, 'PLN', 'product_2', 3),
+            $this->createMockProduct(100, 'PLN', 'product_3', 1),
+        ]);
+
+        $result = $discount->apply($order);
+
+        $this->assertEquals(700, $result->getOrderTotal());
+    }
+
     private function createMockProduct(int $amount, string $currency, string $code = 'default', int $quantity = 1): ProductInterface&MockObject
     {
         $product = $this->createMock(ProductInterface::class);
