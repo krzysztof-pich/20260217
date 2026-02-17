@@ -13,7 +13,7 @@ class Order
     // Shortcut - this should be an object (getProduct, getDiscount) instead of an array
     private array $productsWithDiscount;
     private int $orderTotal;
-    private int $oderDiscount = 0;
+    private int $orderDiscount = 0;
     private string $currency;
 
     private function __construct($products, $orderTotal, $currency)
@@ -25,12 +25,14 @@ class Order
 
     public function getOrderTotal(): int
     {
-        return $this->orderTotal - $this->getTotalDiscount();
+        var_dump($this->getTotalDiscount());
+
+        return max($this->orderTotal - $this->getTotalDiscount(), self::MINIMUM_PRICE);
     }
 
     public function addOrderDiscount(int $discountAmount): void
     {
-        $this->oderDiscount += $discountAmount;
+        $this->orderDiscount += $discountAmount;
     }
 
     public function addProductDiscount(ProductInterface $product, int $discountAmount): void
@@ -41,7 +43,7 @@ class Order
 
                 $productTotal = $product->getPrice()->getAmount() * $product->getQuantity();
                 if ($productTotal - $this->productsWithDiscount[$key]['discount'] < self::MINIMUM_PRICE) {
-                    $this->productsWithDiscount[$key]['discount'] = self::MINIMUM_PRICE;
+                    $this->productsWithDiscount[$key]['discount'] = $productTotal - self::MINIMUM_PRICE;
                 }
             }
         }
@@ -63,7 +65,7 @@ class Order
         foreach ($this->productsWithDiscount as $product) {
             $productTotalDiscount += $product['discount'];
         }
-        return max(($this->oderDiscount + $productTotalDiscount), self::MINIMUM_PRICE);
+        return $this->orderDiscount + $productTotalDiscount;
     }
 
     /**
@@ -73,10 +75,16 @@ class Order
      */
     public static function createOrder(array $products): Order
     {
+        if (empty($products)) {
+            throw new \InvalidArgumentException('Order must contain at least one product.');
+        }
+
         $total = 0;
         $currency = $products[array_key_first($products)]->getPrice()->getCurrency();
+        var_dump($currency);
         $productsWithDiscount = [];
         foreach ($products as $product) {
+            var_dump($product->getPrice()->getCurrency());
             if ($product->getPrice()->getCurrency() !== $currency) {
                 throw new InvalidCurrencyException('All products in order must have the same currency.');
             }
