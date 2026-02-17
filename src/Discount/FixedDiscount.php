@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Discount;
 
 use App\Product\ProductInterface;
+
 class FixedDiscount extends AbstractDiscount
 {
 
@@ -22,7 +23,7 @@ class FixedDiscount extends AbstractDiscount
         return $this->amount * $product->getQuantity();
     }
 
-    protected function computeOrderDiscount(Order $order): int
+    protected function computeOrderDiscount(OrderInterface $order): int
     {
         return $this->amount;
     }

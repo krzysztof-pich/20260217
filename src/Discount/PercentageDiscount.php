@@ -22,7 +22,7 @@ class PercentageDiscount extends AbstractDiscount
         return intval(($product->getPrice()->getAmount() * $product->getQuantity()) * ($this->percentage / 100));
     }
 
-    protected function computeOrderDiscount(Order $order): int
+    protected function computeOrderDiscount(OrderInterface $order): int
     {
         return intval($order->getOrderTotal() * ($this->percentage / 100));
     }

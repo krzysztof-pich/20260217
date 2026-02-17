@@ -14,7 +14,7 @@ abstract class AbstractDiscount implements DiscountInterface
     {
     }
 
-    public function apply(Order $order): Order
+    public function apply(OrderInterface $order): OrderInterface
     {
         if ($order->getCurrency() !== $this->currency) {
             return $order;
@@ -36,6 +36,6 @@ abstract class AbstractDiscount implements DiscountInterface
     }
 
     abstract protected function computeProductDiscount(ProductInterface $product): int;
-    abstract protected function computeOrderDiscount(Order $order): int;
+    abstract protected function computeOrderDiscount(OrderInterface $order): int;
 
 }

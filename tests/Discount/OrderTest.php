@@ -31,8 +31,6 @@ class OrderTest extends TestCase
         $order = Order::createOrder([$product]);
         $order->addProductDiscount($product, 200);
 
-        var_dump($order->getOrderTotal());
-
         $this->assertSame(0, $order->getOrderTotal());
     }
 

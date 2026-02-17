@@ -6,7 +6,7 @@ namespace App\Discount;
 use App\Discount\Exception\InvalidCurrencyException;
 use App\Product\ProductInterface;
 
-class Order
+class Order implements OrderInterface
 {
     private const int MINIMUM_PRICE = 0;
 
@@ -25,8 +25,6 @@ class Order
 
     public function getOrderTotal(): int
     {
-        var_dump($this->getTotalDiscount());
-
         return max($this->orderTotal - $this->getTotalDiscount(), self::MINIMUM_PRICE);
     }
 
@@ -81,10 +79,8 @@ class Order
 
         $total = 0;
         $currency = $products[array_key_first($products)]->getPrice()->getCurrency();
-        var_dump($currency);
         $productsWithDiscount = [];
         foreach ($products as $product) {
-            var_dump($product->getPrice()->getCurrency());
             if ($product->getPrice()->getCurrency() !== $currency) {
                 throw new InvalidCurrencyException('All products in order must have the same currency.');
             }

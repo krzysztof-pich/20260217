@@ -27,7 +27,7 @@ class VolumeDiscount extends AbstractDiscount
         return 0;
     }
 
-    protected function computeOrderDiscount(Order $order): int
+    protected function computeOrderDiscount(OrderInterface $order): int
     {
         return 0;
     }

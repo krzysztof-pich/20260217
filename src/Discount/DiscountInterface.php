@@ -6,5 +6,5 @@ namespace App\Discount;
 
 interface DiscountInterface
 {
-    public function apply(Order $order): Order;
+    public function apply(OrderInterface $order): OrderInterface;
 }
