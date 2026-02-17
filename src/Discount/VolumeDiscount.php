@@ -9,12 +9,11 @@ use App\Product\ProductInterface;
 class VolumeDiscount extends AbstractDiscount
 {
     public function __construct(
-        protected int    $amount,
-        protected int    $minimumQuantity,
-        protected string $currency,
-        protected ?array $applicableProductCodes = null,
-    )
-    {
+        protected int $amount,
+        protected int $minimumQuantity,
+        string $currency,
+        ?array $applicableProductCodes = null,
+    ) {
         parent::__construct($currency, $applicableProductCodes);
     }
 

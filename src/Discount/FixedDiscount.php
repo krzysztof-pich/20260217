@@ -10,11 +10,10 @@ class FixedDiscount extends AbstractDiscount
 {
 
     public function __construct(
-         protected int $amount,
-         protected string $currency,
-         protected ?array $applicableProductCodes = null
-    )
-    {
+        protected int $amount,
+        string $currency,
+        ?array $applicableProductCodes = null
+    ) {
         parent::__construct($currency, $applicableProductCodes);
     }
 

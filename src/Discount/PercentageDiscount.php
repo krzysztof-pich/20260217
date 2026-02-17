@@ -10,10 +10,9 @@ class PercentageDiscount extends AbstractDiscount
 {
     public function __construct(
         protected int $percentage,
-        protected string $currency,
-        protected ?array $applicableProductCodes = null,
-    )
-    {
+        string $currency,
+        ?array $applicableProductCodes = null,
+    ) {
         parent::__construct($currency, $applicableProductCodes);
     }
 
